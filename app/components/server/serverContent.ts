@@ -30,10 +30,9 @@ export const THEME_CHOICE_LABEL: Record<NonNullable<AdditionalOption>, string> =
   bothTheme: '커스텀 라이트+다크 테마',
 };
 
-// 순서: 검색 / 글자수 / 데이터 이전 (4단계 사용자 요청)
+// 순서: 검색 / 데이터 이전 (4단계 사용자 요청)
 export const ADDITIONAL_OPTIONS = [
   { name: SEARCH_ITEM_NAME, price: PRICE.addons.search, description: '팔로우한 유저의 툿과 멘션에서 단어로 검색해요.' },
-  { name: '툿 글자수 제한 변경', price: PRICE.addons.characterLimit, description: '기본 1000자(공백 포함)에서 원하는 글자수로 바꿔요.' },
   { name: 'masto.host 에서 서버 데이터 이전', price: PRICE.addons.mastoHostMigration, description: '팔로우 관계, 텍스트 데이터, 이미지 등 모든 정보를 기존 서버에서 새로운 서버로 옮겨드립니다.' },
 ];
 

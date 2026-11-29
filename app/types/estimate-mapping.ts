@@ -12,7 +12,7 @@ export type EstimateMappingKey =
   | 'dayTheme'           // → step2.additionalOption = 'dayTheme'
   | 'nightTheme'         // → step2.additionalOption = 'nightTheme'
   | 'bothTheme'          // → step2.additionalOption = 'bothTheme'
-  | 'characterLimit'     // → step2.changeCharacterLimit = true
+  | 'characterLimit'     // → 툿 글자수 제한 변경 (판매 중단)
   | 'mastoHostMigration' // → step2.mastoHostMigration = true
   | 'fastDeadline48hBasic' // → step2.fastDeadline = true, fastDeadlineOption = 'basic48h'
   | 'fastDeadline24h'    // → step2.fastDeadline = true, fastDeadlineOption = 'basic24h'
@@ -125,7 +125,7 @@ export const MAPPING_KEY_TO_ORDER_FIELD: Record<EstimateMappingKey, OrderFieldMa
   bothTheme: [{ step: 2, field: 'additionalOption', value: 'bothTheme' }],
 
   // 기타 서버 옵션
-  characterLimit: [{ step: 2, field: 'changeCharacterLimit', value: true }],
+  characterLimit: [], // 판매 중단 (운영진 계정 환경설정에서 직접 변경)
   mastoHostMigration: [
     { step: 2, field: 'applyServerInstall', value: 'yes' },
     { step: 2, field: 'mastoHostMigration', value: true }

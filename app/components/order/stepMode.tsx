@@ -16,7 +16,7 @@ type SummaryStep = 2 | 3;
 
 /** 요약 상태에서 접혀 보이지 않는 입력칸 (이 칸에 오류가 나면 펼친다) */
 const HIDDEN_FIELDS: Record<SummaryStep, string[]> = {
-  2: ['changeCharacterLimit', 'characterLimitValue', 'searchOption', 'mastoHostMigration', 'fastDeadline'],
+  2: ['searchOption', 'mastoHostMigration', 'fastDeadline'],
   3: ['operationWeeksOption', 'mainBot', 'accountList', 'extraAccountTiers', 'attendanceCurrencyAmount', 'attendanceCommand', 'randomBoxCommand',
     'omakaseDetails', 'investigationDailyLimitCount', 'tootPerCurrency', 'statList', 'transferOption', 'applyBot'],
 };
@@ -70,7 +70,6 @@ export const useStepMode = () => useContext(StepModeContext);
 /** STEP2 요약 줄 (STEP4 '서버 설치 옵션' 과 같은 이름) */
 export function serverSummaryRows(step2: Step2Data) {
   const extras = [
-    step2.changeCharacterLimit && `툿 글자수 제한 변경 (${step2.characterLimitValue}자)`,
     step2.searchOption && '검색 기능',
     step2.mastoHostMigration && 'masto.host 에서 서버 데이터 이전',
     step2.fastDeadline && (step2.fastDeadlineOption ? RUSH_LABEL[step2.fastDeadlineOption] : '빠른마감'),

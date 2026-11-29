@@ -50,7 +50,7 @@ const STEP1 = {
   operationWeeks: 5, googleEmail: '', googlePassword: '',
 };
 const STEP2 = {
-  applyServerInstall: 'yes', additionalOption: null, changeCharacterLimit: false, characterLimitValue: 0, searchOption: false,
+  applyServerInstall: 'yes', additionalOption: null, searchOption: false,
   mastoHostMigration: false, fastDeadline: false, fastDeadlineOption: null, desiredDeadline: safeDeadline(35), adminAccountId: '@NOTICE',
 };
 const STEP3 = {

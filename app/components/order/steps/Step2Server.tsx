@@ -3,7 +3,7 @@
  *  설치 여부(라디오, 기본 비용) → 서버비 계산기(기간·인원·등급만. 결과·지불 방식은 숨김, 검색은 아래 기타 옵션 체크가 정함)
  *  → 커스텀 옵션(드롭다운) → 추가 옵션(체크박스 카드) → 빠른마감 추가(라디오 카드 4개) → 기타 정보(희망 마감일·총괄 계정 2열).
  *  Q6: 견적함에서 넘어와 값이 채워졌으면 기타 옵션 대신 요약('선택하신 서버 사양' + 수정)으로 시작 (stepMode). 커스텀 옵션 드롭다운은 늘 보임.
- *  검색 연동·Vultr 검색 차단·마감 임박 빠른 마감 강제·글자수 검증·'아니오' 초기화 동작은 기존 그대로.
+ *  검색 연동·Vultr 검색 차단·마감 임박 빠른 마감 강제·'아니오' 초기화 동작은 기존 그대로.
  */
 import { useState, useEffect, useMemo, useRef, type ReactNode } from 'react';
 import { FieldLabel, FormSection, Icon, OptionCard, Radio, Select, SelectionSummary } from '@/app/components/ds';
@@ -11,7 +11,7 @@ import { ServerCalculator } from '@/app/components/server/ServerCostPreview';
 import { useOrder } from '@/app/contexts/OrderContext';
 import { FieldError, FieldGroupError, useFieldAria } from '@/app/contexts/FieldErrorContext';
 import { useEstimate } from '@/app/contexts/EstimateContext';
-import { calculateTotalEstimate, validateCharacterLimit, computeRequiredFastDeadline, rushFitsCustomOption, getDeadlineBlackoutError, validateAccountId, DEADLINE_BLACKOUT_LABEL } from '@/app/utils/orderUtils';
+import { calculateTotalEstimate, computeRequiredFastDeadline, rushFitsCustomOption, getDeadlineBlackoutError, validateAccountId, DEADLINE_BLACKOUT_LABEL } from '@/app/utils/orderUtils';
 import { PRICING_CONFIG } from '@/app/constants/form';
 import type { FastDeadlineOption, Step2Data } from '@/app/types/order';
 import { DeadlineYearHint, FieldErrorText, FromCartBadge, Pill, useFromCart } from '../fields';
@@ -84,7 +84,7 @@ function useStep2Rules() {
 
 /** '아니오'로 바꾸면 지워지는 입력이 있는지 (있으면 먼저 묻는다) */
 const hasServerInput = (s: Step2Data) =>
-  s.additionalOption !== null || s.changeCharacterLimit || s.searchOption || s.mastoHostMigration || s.fastDeadline ||
+  s.additionalOption !== null || s.searchOption || s.mastoHostMigration || s.fastDeadline ||
   s.desiredDeadline.trim() !== '' || s.adminAccountId.replace(/^@+/, '').trim() !== '';
 
 function InstallQuestion() {
@@ -96,7 +96,7 @@ function InstallQuestion() {
   const applyNo = () => {
     setConfirmNo(false);
     updateStep2({
-      applyServerInstall: 'no', additionalOption: null, changeCharacterLimit: false, characterLimitValue: 0, searchOption: false, mastoHostMigration: false,
+      applyServerInstall: 'no', additionalOption: null, searchOption: false, mastoHostMigration: false,
       fastDeadline: false, fastDeadlineOption: null, desiredDeadline: '', adminAccountId: '',
     });
   };
@@ -156,25 +156,6 @@ function CardTitle({ children, badge }: { children: ReactNode; badge?: ReactNode
 /** 옵션 카드 줄: STEP3 '커뮤니티 봇 선택'과 같은 가로형 카드 3칸 (사용자 요청) */
 const cardGrid = 'grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3';
 
-function CharacterLimitPanel() {
-  const { formData, updateStep2 } = useOrder();
-  const fieldAria = useFieldAria();
-  const step2 = formData.step2;
-  const characterLimitError = step2.characterLimitValue > 0 ? validateCharacterLimit(step2.characterLimitValue)?.message ?? null : null;
-  return (
-    <div className="flex flex-col gap-3 rounded-card border border-border-100 bg-background-white p-5 animate-slideDown lg:p-6">
-      <FieldLabel htmlFor="characterLimitValue">원하는 글자수</FieldLabel>
-      <div className="md:w-[280px]">
-        <input id="characterLimitValue" {...fieldAria('characterLimitValue')} type="number" min="1"
-          value={step2.characterLimitValue || ''} onChange={(e) => updateStep2({ characterLimitValue: parseInt(e.target.value) || 0 })}
-          placeholder="예: 500, 1500, 2000" aria-invalid={characterLimitError ? true : undefined} className="form-input" />
-        {!characterLimitError && <FieldError field="characterLimitValue" />}
-        {characterLimitError && <FieldErrorText id="characterLimitValue-error" message={characterLimitError} />}
-      </div>
-    </div>
-  );
-}
-
 function SearchBlockedNotice({ isLongTermServer }: { isLongTermServer: boolean }) {
   // 장기 소규모 서버: 검색 불가 안내는 STEP2 에서 여기 한 번만 (4단계 문구 정리)
   return (
@@ -196,9 +177,6 @@ function AddOptions({ rules }: { rules: ReturnType<typeof useStep2Rules> }) {
   return (
     <FormSection title="추가 옵션 선택">
       <div className={cardGrid}>
-        <OptionCard {...card} checked={step2.changeCharacterLimit} price={plus(PRICING_CONFIG.server.addons.characterLimit)}
-          onChange={(e) => updateStep2(e.target.checked ? { changeCharacterLimit: true } : { changeCharacterLimit: false, characterLimitValue: 0 })}
-          title={<CardTitle badge={fromCart('글자수') && step2.changeCharacterLimit && <FromCartBadge />}>툿 글자수 제한 변경</CardTitle>} />
         <OptionCard {...card} checked={step2.searchOption} disabled={rules.searchLocked} price={plus(PRICING_CONFIG.server.addons.search)}
           onChange={(e) => { if (!rules.searchLocked) updateStep2({ searchOption: e.target.checked }); }}
           title={<CardTitle badge={fromCart('검색') && step2.searchOption && <FromCartBadge />}>검색 기능</CardTitle>} />
@@ -206,8 +184,6 @@ function AddOptions({ rules }: { rules: ReturnType<typeof useStep2Rules> }) {
           onChange={(e) => updateStep2({ mastoHostMigration: e.target.checked })}
           title={<CardTitle badge={fromCart('masto.host') && step2.mastoHostMigration && <FromCartBadge />}>masto.host 에서 서버 데이터 이전</CardTitle>} />
       </div>
-      {/* 고른 카드에 딸린 입력은 카드 줄 아래에 펼친다 */}
-      {step2.changeCharacterLimit && <CharacterLimitPanel />}
       {rules.searchBlockedByVultr && <SearchBlockedNotice isLongTermServer={rules.isLongTermServer} />}
     </FormSection>
   );
@@ -294,7 +270,7 @@ function AdminAccountField() {
     if (/[,/]/.test(value)) {
       setAdminAccountError('총괄 계정은 하나만 입력해 주세요.');
     } else if (value.replace(/^@/, '').trim() !== '') {
-      // 3자 이상 + admin/owner/moderator 사용 불가 (대소문자 무관)
+      // 3자 이상 + 사용 불가 아이디 (대소문자 무관)
       const accountError = validateAccountId(value, 'adminAccountId', '총괄 계정 아이디');
       setAdminAccountError(accountError ? accountError.message : null);
     } else {
@@ -311,7 +287,12 @@ function AdminAccountField() {
         {!adminAccountError && <FieldError field="adminAccountId" />}
         {adminAccountError
           ? <FieldErrorText id="adminAccountId-error" message={adminAccountError} />
-          : <p className="mt-2 text-body3 text-text-secondary">※ 대문자 권장 / 3자 이상, admin·owner·moderator 는 사용할 수 없습니다.</p>}
+          : (
+            <p className="mt-2 text-body3 text-text-secondary">
+              서버 내 공지용 총괄계 / 러너 계정과의 차별화를 위해 대문자 사용을 권장합니다.<br />
+              마스토돈 서버에서는 아이디 겹침을 고려할 필요가 없으니, 최대한 간결한 아이디를 사용하세요.
+            </p>
+          )}
       </div>
     </div>
   );

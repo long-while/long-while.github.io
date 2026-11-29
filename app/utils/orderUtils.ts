@@ -1,6 +1,6 @@
 import type { OrderFormData, PriceEstimate, ValidationError, Step2Data, Step3Data, AdditionalOption, FastDeadlineOption } from '@/app/types/order';
 import { DATE_FORMAT_REGEX, GMAIL_REGEX, INPUT_LIMITS } from '@/app/types/order';
-import { PRICING_CONFIG, FORM_CONFIG, botOperationFee, ACCOUNT_LIST_CONFIG, SERVER_INFRA_FEE_ITEM, LONG_TERM_MIN_MONTHS } from '@/app/constants/form';
+import { PRICING_CONFIG, botOperationFee, ACCOUNT_LIST_CONFIG, SERVER_INFRA_FEE_ITEM, LONG_TERM_MIN_MONTHS } from '@/app/constants/form';
 import type { ServerCalcResult } from '@/app/lib/mastodonServerConfig';
 
 /**
@@ -312,33 +312,6 @@ export function calculateOperationWeeks(openDate: string, closeDate: string): nu
   }
 }
 
-/**
- * 글자수 검증
- */
-export function validateCharacterLimit(value: number): ValidationError | null {
-  const { characterLimit } = FORM_CONFIG.validation;
-
-  if (value === characterLimit.default) {
-    return {
-      field: 'characterLimitValue',
-      message: `기본 사양이 ${characterLimit.default}자입니다. ${characterLimit.default}자를 원하실 경우 이 옵션을 선택하실 필요가 없습니다.`,
-    };
-  }
-  if (value < characterLimit.min) {
-    return {
-      field: 'characterLimitValue',
-      message: `글자수는 ${characterLimit.min} 이상이어야 합니다.`,
-    };
-  }
-  if (value > characterLimit.max) {
-    return {
-      field: 'characterLimitValue',
-      message: `글자수는 ${characterLimit.max} 이하여야 합니다.`,
-    };
-  }
-  return null;
-}
-
 /** 계정 아이디 최소 길이 (@ 제외) */
 export const ACCOUNT_ID_MIN_LENGTH = 3;
 
@@ -351,8 +324,8 @@ const ACCOUNT_ID_PATTERN = /^[A-Za-z0-9_]+$/;
 /** 커뮤니티 영어 이름(도메인 후보)에 쓸 수 있는 글자: 영문, 숫자, 띄어쓰기, 하이픈 */
 const ENGLISH_NAME_PATTERN = /^[A-Za-z0-9 -]+$/;
 
-/** 마스토돈 예약어라 계정 아이디로 쓸 수 없는 값 (대소문자 무관) */
-const RESERVED_ACCOUNT_IDS = ['admin', 'owner', 'moderator'];
+/** 계정 아이디로 쓸 수 없는 값 (대소문자 무관). 마스토돈 예약어 + 커미션주 아이디, 화면에 목록은 안내하지 않는다 (사용자 요청) */
+const RESERVED_ACCOUNT_IDS = ['admin', 'owner', 'moderator', 'longwhile'];
 
 /**
  * 계정 아이디 정규화: 앞뒤 공백과 선행 @ 를 제거한다.
@@ -384,7 +357,7 @@ export function isSameAccountId(a: string, b: string): boolean {
  * - 빈칸 불가
  * - 하나만 (쉼표·빗금으로 여러 개 적지 않기)
  * - @ 를 뺀 실제 아이디가 영문·숫자·밑줄만, 3자 이상 30자 이하 (마스토돈 아이디 규칙)
- * - admin / owner / moderator 는 대소문자 무관 사용 불가
+ * - 예약 아이디(RESERVED_ACCOUNT_IDS)는 대소문자 무관 사용 불가
  * 문제가 없으면 null.
  */
 export function validateAccountId(
@@ -415,7 +388,7 @@ export function validateAccountId(
   if (RESERVED_ACCOUNT_IDS.includes(id.toLowerCase())) {
     return {
       field,
-      message: `${label}로 admin, owner, moderator 는 사용할 수 없습니다. (대소문자 무관)`,
+      message: `사용할 수 없는 아이디입니다. 다른 ${label}를 입력해 주세요.`,
     };
   }
 
@@ -549,16 +522,6 @@ export function validateStep2(data: Step2Data): ValidationError[] {
     });
   }
 
-  // 글자수 변경 선택 시 검증 (값 없이 체크만 하면 금액·복사문이 어긋나서 값도 필수, 4단계 검토)
-  if (data.changeCharacterLimit) {
-    if (!Number.isFinite(data.characterLimitValue) || data.characterLimitValue <= 0) {
-      errors.push({ field: 'characterLimitValue', message: '원하는 글자수를 입력해 주세요.' });
-    } else {
-      const charError = validateCharacterLimit(data.characterLimitValue);
-      if (charError) errors.push(charError);
-    }
-  }
-
   // 서버 설치 "예" 선택 시 필수 필드 검증
   if (data.applyServerInstall === 'yes') {
     if (!data.desiredDeadline || data.desiredDeadline.trim() === '') {
@@ -603,7 +566,7 @@ export function validateStep2(data: Step2Data): ValidationError[] {
     }
   }
 
-  // 총괄 계정 아이디: 빈칸 불가 + 3자 이상 + 예약어(admin/owner/moderator) 불가
+  // 총괄 계정 아이디: 빈칸 불가 + 3자 이상 + 예약 아이디 불가
   // 서버 설치를 신청하지 않는 경우에는 입력된 값만 같은 규칙으로 검증한다.
   if (data.applyServerInstall === 'yes' || data.adminAccountId.trim() !== '') {
     const adminAccountError = validateAccountId(
@@ -977,13 +940,6 @@ export function calculateServerPrice(
     total += server.options[data.additionalOption as keyof typeof server.options];
   }
 
-  // 글자수 변경 (단, 기본값이 아닐 때만)
-  if (data.changeCharacterLimit &&
-    data.characterLimitValue !== FORM_CONFIG.validation.characterLimit.default &&
-    data.characterLimitValue > 0) {
-    total += server.addons.characterLimit;
-  }
-
   // 검색 옵션
   if (data.searchOption) total += server.addons.search;
 
@@ -1199,9 +1155,6 @@ export function generateCopyText(data: OrderFormData, estimate: PriceEstimate, s
       };
       text += `+ ${optionNames[step2.additionalOption]}\n`;
     }
-    if (step2.changeCharacterLimit && step2.characterLimitValue > 0) {
-      text += `+ 글자수 변경 (${step2.characterLimitValue}자)\n`;
-    }
     if (step2.searchOption) {
       text += '+ 검색 옵션\n';
     }
@@ -1331,9 +1284,6 @@ export function generateCopyText(data: OrderFormData, estimate: PriceEstimate, s
         bothTheme: '커스텀 테마 2종 (낮/밤)',
       };
       text += `${optionNames[step2.additionalOption]} ${server.options[step2.additionalOption as keyof typeof server.options].toLocaleString()}\n`;
-    }
-    if (step2.changeCharacterLimit && step2.characterLimitValue > 0) {
-      text += `글자수 변경 ${server.addons.characterLimit.toLocaleString()}\n`;
     }
     if (step2.searchOption) {
       text += `검색 옵션 ${server.addons.search.toLocaleString()}\n`;

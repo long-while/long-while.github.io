@@ -7,6 +7,7 @@ import { syncInfraFeeItem, insertRemovedItem, sanitizeEstimateItems } from '@/ap
 import { catalogPrice, currentItemName } from '@/app/utils/estimateCatalog';
 import { ESTIMATE_NAME_TO_MAPPING_KEY } from '@/app/types/estimate-mapping';
 import { ADDITIONAL_OPTIONS as BOT_OPTIONS, BOT_TYPES } from '@/app/components/bot/botContent';
+import { ADDITIONAL_OPTIONS as SERVER_ADDITIONAL_OPTIONS } from '@/app/components/server/serverContent';
 import type { EstimateItem } from '@/app/contexts/EstimateContext';
 import {
   calculateBotPrice,
@@ -86,8 +87,6 @@ function createFormData(): OrderFormData {
     step2: {
       applyServerInstall: null,
       additionalOption: null,
-      changeCharacterLimit: false,
-      characterLimitValue: 0,
       searchOption: false,
       mastoHostMigration: false,
       fastDeadline: false,
@@ -463,14 +462,14 @@ check('복붙 텍스트 highmem-4 기간 라벨', highmemText.includes('2개월 
 
 // ===== FAQ 분류 =====
 
-// 4단계: 답변 시간·용어 설명 추가(17), 문구 정리에서 이미지 3→1·렉 2→1 합침(14), 사용자 요청으로 용어 설명 삭제(13), 테마 이미지 문항 분리(14), 사용자 요청으로 답변 시간 문항 삭제(13)
-check('FAQ 항목 수', FAQ_ITEMS.length, 13);
+// 4단계: 답변 시간·용어 설명 추가(17), 문구 정리에서 이미지 3→1·렉 2→1 합침(14), 사용자 요청으로 용어 설명 삭제(13), 테마 이미지 문항 분리(14), 사용자 요청으로 답변 시간 문항 삭제(13), 글자 수 제한 문항 추가(14)
+check('FAQ 항목 수', FAQ_ITEMS.length, 14);
 // 사용자 요청으로 '마스토돈 가이드' 문항을 홈에도 (3 → 4), 테마 이미지 문항 분리 (4 → 5)
 check('메인 대표 질문 수', FAQ_ITEMS.filter((item) => item.featured).length, 5);
 check(
   '분류별 질문 수',
   FAQ_CATEGORIES.map((category) => FAQ_ITEMS.filter((item) => item.category === category).length),
-  [3, 4, 6]
+  [3, 5, 6]
 );
 check(
   '모든 질문에 유효한 분류가 있다',
@@ -483,7 +482,7 @@ check(
 const faqGroups = groupByCategory(FAQ_ITEMS);
 const faqAll = faqGroups.flatMap((group) => group.entries);
 check('분류별 순번은 1부터', faqGroups.map((group) => group.entries[0].number), [1, 1, 1]);
-check('빈 검색어는 전체', filterEntries(faqAll, '   ').length, 13);
+check('빈 검색어는 전체', filterEntries(faqAll, '   ').length, 14);
 check('검색은 대소문자 무시 (masto.HOST)', filterEntries(faqAll, 'masto.HOST').map((e) => e.item.question), ['masto.host로 설치해주실 수 있나요?']);
 // 답변 말투 수정으로 '설치비만'이 빠져, 답변에만 있는 '인테리어'로 확인
 check('검색은 답변도 본다 (질문에 없는 낱말)', filterEntries(faqAll, '인테리어').map((e) => e.item.question), ['그럼 서버비는 커미션주님께 내면 되나요?']);
@@ -505,7 +504,8 @@ check('계정 아이디: 영문·숫자·밑줄은 통과 (@ 무시)', [accountM
 check('계정 아이디: 한글·띄어쓰기·특수문자 불가', accountMessage('공지 계정!'), '총괄 계정 아이디는 영문, 숫자, 밑줄(_)만 쓸 수 있습니다. (띄어쓰기·한글·특수문자 불가)');
 check('계정 아이디: 여러 개 불가', accountMessage('a_one, b_two'), '총괄 계정 아이디는 하나만 입력해 주세요.');
 check('계정 아이디: 30자 초과 불가', accountMessage('a'.repeat(31)), '총괄 계정 아이디는 30자 이하여야 합니다. (@ 제외)');
-check('계정 아이디: 예약어는 그대로 막음', accountMessage('Admin'), '총괄 계정 아이디로 admin, owner, moderator 는 사용할 수 없습니다. (대소문자 무관)');
+check('계정 아이디: 예약어는 대소문자 무관하게 막음', ['Admin', 'OWNER', 'moderator', 'longwhile', 'LongWhile', '@LONGWHILE'].map(accountMessage), Array(6).fill('사용할 수 없는 아이디입니다. 다른 총괄 계정 아이디를 입력해 주세요.'));
+check('계정 아이디: 예약어가 들어 있기만 하면 통과', [accountMessage('longwhile_bot'), accountMessage('ADMIN2')], [null, null]);
 const englishNameError = (name: string) =>
   validateStep1({ ...createFormData().step1, communityEnglishName: name }).find((e) => e.field === 'communityEnglishName')?.message ?? null;
 check('영어 이름: 영문·숫자·띄어쓰기·하이픈 통과', [englishNameError('Test Community 2'), englishNameError('long-while')], [null, null]);
@@ -572,7 +572,10 @@ check('빠른마감 맞춤', [rushFitsCustomOption('basic24h', null), rushFitsCu
 const rushStep2 = { ...createFormData().step2, applyServerInstall: 'yes' as const, desiredDeadline: '12/20', adminAccountId: 'notice', fastDeadline: true, fastDeadlineOption: 'theme48h' as const };
 check('맞지 않는 빠른마감은 오류', validateStep2(rushStep2).some((e) => e.field === 'fastDeadline'), true);
 check('빠른마감 옵션 없이 켜면 오류', validateStep2({ ...rushStep2, fastDeadlineOption: null }).some((e) => e.field === 'fastDeadline'), true);
-check('글자수 변경은 값 필수', validateStep2({ ...rushStep2, fastDeadline: false, fastDeadlineOption: null, changeCharacterLimit: true, characterLimitValue: 0 }).some((e) => e.field === 'characterLimitValue'), true);
+// 글자수 변경 옵션 판매 중단: 예전 견적함에 남아 있어도 빠지고, 신청서 칸에도 매핑되지 않는다
+check('글자수 변경 판매 중단: 저장 견적에서 제외', sanitizeEstimateItems([{ id: 'g', name: '툿 글자수 제한 변경', price: 5000, category: 'server' }]), []);
+check('글자수 변경 판매 중단: 서버 옵션 목록에 없음', SERVER_ADDITIONAL_OPTIONS.some((o) => o.name.includes('글자수')), false);
+check('글자수 변경 판매 중단: 견적 매핑 없음', syncCartToOrderData([{ id: 'g', name: '툿 글자수 제한 변경', price: 5000, category: 'server' }]).step2, {});
 
 // 단계를 넘나드는 검사
 const emptyOrder = createFormData();

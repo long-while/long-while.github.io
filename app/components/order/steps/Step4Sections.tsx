@@ -73,11 +73,10 @@ export function ServerReview({ data, onEdit, serverCalc }: { data: OrderFormData
     rows.push(...serverSpecRows(serverCalc));
     if (step2.desiredDeadline) rows.push({ label: '희망 마감일', value: withYear(step2.desiredDeadline) });
     if (step2.additionalOption) rows.push({ label: '커스텀 옵션', value: THEME_CHOICE_LABEL[step2.additionalOption] });
-    if (step2.changeCharacterLimit || step2.searchOption || step2.mastoHostMigration || step2.fastDeadline) {
+    if (step2.searchOption || step2.mastoHostMigration || step2.fastDeadline) {
       rows.push({
         label: '추가 옵션',
         value: [
-          step2.changeCharacterLimit && `툿 글자수 제한 변경 (${step2.characterLimitValue}자)`,
           step2.searchOption && '검색 기능',
           step2.mastoHostMigration && 'masto.host 에서 서버 데이터 이전',
           step2.fastDeadline && (step2.fastDeadlineOption ? RUSH_LABEL[step2.fastDeadlineOption] : '빠른마감'),
@@ -175,7 +174,6 @@ function serverPriceLines(data: OrderFormData, infraFeeApplied: boolean) {
   const lines: { label: ReactNode; price: ReactNode }[] = [{ label: '서버 설치', price: won(PRICING_CONFIG.server.base) }];
   if (infraFeeApplied) lines.push({ label: <span className="inline-flex items-center gap-1.5">{SERVER_INFRA_FEE_ITEM.name}<Pill tone="brand">필수 포함</Pill></span>, price: won(PRICING_CONFIG.server.infraFee) });
   if (step2.additionalOption) lines.push({ label: THEME_CHOICE_LABEL[step2.additionalOption], price: won(PRICING_CONFIG.server.options[step2.additionalOption]) });
-  if (step2.changeCharacterLimit && step2.characterLimitValue > 0) lines.push({ label: `글자수 변경 (${step2.characterLimitValue}자)`, price: won(PRICING_CONFIG.server.addons.characterLimit) });
   if (step2.searchOption) lines.push({ label: '검색 옵션', price: won(PRICING_CONFIG.server.addons.search) });
   if (step2.mastoHostMigration) lines.push({ label: 'masto.host 데이터 이전', price: won(PRICING_CONFIG.server.addons.mastoHostMigration) });
   if (step2.fastDeadline && step2.fastDeadlineOption) {

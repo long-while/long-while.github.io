@@ -59,7 +59,8 @@ const SERVER_CALC_KEY = 'mas_commission_server_calc_v2';
  * 불러오는 시점에 걸러낸다. ('마스토돈 가이드'는 서버 설치 시 무료 제공으로 전환)
  */
 // 3단계: 자동봇 '특정 상황 DM 전송'·'빠른 마감' 2종 판매 중단 (사용자 요청)
-const RETIRED_ITEM_NAMES = ['마스토돈 가이드', '특정 상황 DM 전송', '빠른 마감 (48시간 내)', '빠른 마감 (1주일 내)'];
+// '툿 글자수 제한 변경'은 운영진 계정 환경설정에서 직접 바꿀 수 있어 판매 중단 (사용자 요청)
+const RETIRED_ITEM_NAMES = ['마스토돈 가이드', '특정 상황 DM 전송', '빠른 마감 (48시간 내)', '빠른 마감 (1주일 내)', '툿 글자수 제한 변경'];
 
 const hasOwn = (obj: object, key: string) => Object.prototype.hasOwnProperty.call(obj, key);
 

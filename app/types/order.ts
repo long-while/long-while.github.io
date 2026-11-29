@@ -42,8 +42,6 @@ export interface Step1Data {
 export interface Step2Data {
   applyServerInstall: AgreementStatus;
   additionalOption: AdditionalOption;
-  changeCharacterLimit: boolean;
-  characterLimitValue: number;
   searchOption: boolean;
   mastoHostMigration: boolean;
   fastDeadline: boolean;

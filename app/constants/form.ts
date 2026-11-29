@@ -20,11 +20,6 @@ export const FORM_CONFIG = {
 
   // 유효성 검사 설정
   validation: {
-    characterLimit: {
-      min: 1,
-      max: 10000,
-      default: 1000,
-    },
     password: {
       minLength: 8,
     },
@@ -48,7 +43,6 @@ export const PRICING_CONFIG = {
       bothTheme: 30000,
     },
     addons: {
-      characterLimit: 5000,
       search: 15000,
       mastoHostMigration: 20000,
       fastDeadline: {
