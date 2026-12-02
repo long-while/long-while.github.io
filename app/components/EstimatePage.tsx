@@ -163,7 +163,7 @@ function FilledState({ onNavigate }: { onNavigate: NavigateFunction }) {
           <BulletList
             items={[
               // 세 줄을 하나로, 자동봇 구동비 안내는 자동봇 페이지로 옮김 (4단계 문구 정리)
-              '최종 금액은 난이도와 일정에 따라 달라질 수 있어, 신청서 확인 후 확정해 드려요.',
+              '최종 금액은 난이도와 일정에 따라 달라질 수 있어, 신청서 확인 후 확정해 드립니다.',
               // '협의' 항목(가격 0)은 합계에 안 들어가므로 알린다 (4단계 검토)
               ...(items.some((i) => i.price === 0) ? ['‘협의’ 항목은 총 견적 금액에 포함되지 않아요. 상담 후 따로 알려드려요.'] : []),
             ]}
@@ -183,7 +183,7 @@ function FilledState({ onNavigate }: { onNavigate: NavigateFunction }) {
         >
           신청서 작성하기
         </a>
-        <p className="text-body3 text-text-secondary">견적 항목이 신청서에 자동으로 반영됩니다</p>
+        <p className="text-body3 text-text-secondary">견적 항목이 신청서에 자동으로 반영됩니다.</p>
       </div>
     </div>
   );

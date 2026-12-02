@@ -57,7 +57,7 @@ const STEP3 = {
   applyBot: 'no', operationWeeksOption: null, manualWeeks: 0, botStartDate: '', botEndDate: '', mainBot: null, cocBot: false,
   trpg2d6Bot: false, omakaseBot: false, investigationBot: false, investigationDailyLimit: false, investigationDailyLimitCount: 0,
   customCommandUpgrade: false, keywordReplyImage: false, reservationToot: false, autoProfileImage: false, tootCurrencyLink: false, transferFeature: false,
-  transferOption: null, attendanceSystem: false, attendanceCurrencyAmount: 10, attendanceCommand: '[출석]', randomBox: false, randomBoxCommand: '', currencyUnit: '',
+  transferOption: null, attendanceSystem: false, attendanceCurrencyAmount: 10, attendanceCommand: '[출석]', randomBox: false, randomBoxCommand: '', itemSale: false, currencyUnit: '',
   statList: '', accountList: [], extraAccountTiers: 0, tootPerCurrency: '', omakaseDetails: '', setupDeadline: '',
   botSymbol: '✶', botAccountId: '', investigationBotAccountId: '',
 };

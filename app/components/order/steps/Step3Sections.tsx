@@ -25,7 +25,7 @@ export function CardTitle({ children, badge }: { children: ReactNode; badge?: Re
 /** '아니오'로 바꾸면 지워지는 입력이 있는지 (있으면 먼저 묻는다, 1번 리뷰) */
 const hasBotInput = (s: Step3State['step3']) =>
   s.mainBot !== null || s.cocBot || s.trpg2d6Bot || s.omakaseBot || s.investigationBot || s.customCommandUpgrade || s.keywordReplyImage ||
-  s.reservationToot || s.autoProfileImage || s.tootCurrencyLink || s.transferFeature || s.attendanceSystem || s.randomBox ||
+  s.reservationToot || s.autoProfileImage || s.tootCurrencyLink || s.transferFeature || s.attendanceSystem || s.randomBox || s.itemSale ||
   s.botStartDate !== '' || s.setupDeadline.trim() !== '' || s.botAccountId.replace(/^@+/, '').trim() !== '';
 
 export function ApplyBotQuestion({ s }: S) {

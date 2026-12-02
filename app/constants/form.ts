@@ -73,6 +73,7 @@ export const PRICING_CONFIG = {
       investigationDailyLimit: 5000,
       attendanceSystem: 10000,
       randomBox: 20000,
+      itemSale: 10000,
       extraAccountTier: 5000,
     },
     operationPerWeek: 5000,
@@ -111,7 +112,7 @@ export const SERVER_INFRA_FEE_ITEM = {
   /** 크레페로 보내는 복사 텍스트에서 쓰는 짧은 이름 */
   copyLabel: '부가비용',
   price: PRICING_CONFIG.server.infraFee,
-  description: '도메인 구입과 메일 발송(SMTP)에 드는 실비예요.',
+  description: '도메인 구입과 메일 발송(SMTP)에 드는 비용',
 } as const;
 
 /** 이 개월 수 이상이면 장기 소규모(반영구) 서버로 본다 */

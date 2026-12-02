@@ -1033,6 +1033,7 @@ export function calculateBotPrice(
     botCost += bot.addons.attendanceSystem;
   }
   if (data.randomBox && hasShopBot(data)) botCost += bot.addons.randomBox;
+  if (data.itemSale && hasShopBot(data)) botCost += bot.addons.itemSale;
   // 예약 툿/자동 스진용 추가 계정 단계 (단계당 +5천원, 최대 2단계)
   if (data.reservationToot || data.autoProfileImage) {
     const tiers = Math.min(ACCOUNT_LIST_CONFIG.maxTiers, Math.max(0, data.extraAccountTiers));
@@ -1231,6 +1232,7 @@ export function generateCopyText(data: OrderFormData, estimate: PriceEstimate, s
     }
     const randomBoxEnabled = step3.randomBox && hasShopBot(step3);
     if (randomBoxEnabled) text += `+ 랜덤박스 기능 (${step3.randomBoxCommand})\n`;
+    if (step3.itemSale && hasShopBot(step3)) text += '+ 소지품 판매 기능\n';
     if (step3.omakaseBot) text += '+ 오마카세\n';
 
     text += '\n';
@@ -1368,6 +1370,9 @@ export function generateCopyText(data: OrderFormData, estimate: PriceEstimate, s
     }
     if (step3.randomBox && hasShopBot(step3)) {
       text += `랜덤박스 기능 ${bot.addons.randomBox.toLocaleString()}\n`;
+    }
+    if (step3.itemSale && hasShopBot(step3)) {
+      text += `소지품 판매 기능 ${bot.addons.itemSale.toLocaleString()}\n`;
     }
     if (step3.omakaseBot) {
       text += '오마카세 별도 협의\n';

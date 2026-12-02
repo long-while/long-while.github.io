@@ -119,6 +119,7 @@ function createFormData(): OrderFormData {
       attendanceCommand: '[출석]',
       randomBox: false,
       randomBoxCommand: '',
+      itemSale: false,
       currencyUnit: '',
       statList: '',
       accountList: [],
@@ -661,6 +662,18 @@ check('신청서 가동비 26주 = 5만원', calculateBotPrice({ ...botStep3, ma
 const capOrder = { ...createFormData(), step3: { ...botStep3, manualWeeks: 26 } };
 check('복사문 가동비 26주 = 5만원', generateCopyText(capOrder, calculateTotalEstimate(capOrder), null).includes('자동봇 26주 50,000'), true);
 check('복사문에 랜덤박스 명령어와 이미지 전송', [boxCopy.includes('랜덤박스 기능 ([뽑기])'), boxCopy.includes('랜덤박스 명령어 : [뽑기]'), boxCopy.includes('키워드 답변 시 이미지 전송')], [true, true, true]);
+
+// 소지품 판매 기능 (상점 타입 전용, +1만원)
+check('소지품 판매: 상점 타입이면 +1만원', calculateBotPrice({ ...shopStep3, itemSale: true }, 0).botCost, B.mainTypes.basicShop + B.addons.itemSale);
+check('소지품 판매: 스탯 타입이면 +1만원', calculateBotPrice({ ...botStep3, mainBot: 'basicShopStat', itemSale: true }, 0).botCost, B.mainTypes.basicShopStat + B.addons.itemSale);
+check('소지품 판매: 기본 타입이면 금액에 안 들어감', calculateBotPrice({ ...botStep3, itemSale: true }, 0).botCost, B.mainTypes.basic);
+check('소지품 판매: 가격 1만원 · 견적 이름 → 신청서 칸 · 카탈로그', [B.addons.itemSale, ESTIMATE_NAME_TO_MAPPING_KEY['소지품 판매 기능'], catalogPrice('소지품 판매 기능')], [10000, 'itemSale', 10000]);
+check('소지품 판매: 상점 타입이 있어야 고를 수 있음', BOT_OPTIONS.find((o) => o.name === '소지품 판매 기능')?.requires, ['기본&상점 타입', '기본&상점&스탯 타입']);
+const saleOrder = { ...createFormData(), step3: { ...shopStep3, itemSale: true } };
+const saleCopy = generateCopyText(saleOrder, calculateTotalEstimate(saleOrder), null);
+check('복사문에 소지품 판매 기능', [saleCopy.includes('+ 소지품 판매 기능'), saleCopy.includes('소지품 판매 기능 10,000')], [true, true]);
+const basicSaleOrder = { ...createFormData(), step3: { ...botStep3, itemSale: true } };
+check('기본 타입이면 복사문에 소지품 판매 없음', generateCopyText(basicSaleOrder, calculateTotalEstimate(basicSaleOrder), null).includes('소지품 판매'), false);
 
 // 계정 표기
 check('계정 표기 정리', [asAccount(' @@Notice '), asAccount('bot_1'), asAccount('  ')], ['@Notice', '@bot_1', '']);

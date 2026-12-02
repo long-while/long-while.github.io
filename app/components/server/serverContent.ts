@@ -32,7 +32,7 @@ export const THEME_CHOICE_LABEL: Record<NonNullable<AdditionalOption>, string> =
 
 // 순서: 검색 / 데이터 이전 (4단계 사용자 요청)
 export const ADDITIONAL_OPTIONS = [
-  { name: SEARCH_ITEM_NAME, price: PRICE.addons.search, description: '팔로우한 유저의 툿과 멘션에서 단어로 검색해요.' },
+  { name: SEARCH_ITEM_NAME, price: PRICE.addons.search, description: '툿, 멘션에 포함된 단어 단위 검색' },
   { name: 'masto.host 에서 서버 데이터 이전', price: PRICE.addons.mastoHostMigration, description: '팔로우 관계, 텍스트 데이터, 이미지 등 모든 정보를 기존 서버에서 새로운 서버로 옮겨드립니다.' },
 ];
 

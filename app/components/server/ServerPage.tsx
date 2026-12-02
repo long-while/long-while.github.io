@@ -147,7 +147,7 @@ function BaseOption({ est, highlighted, onNavigate }: { est: ReturnType<typeof u
                 <span className="text-brand">필수 포함</span>
                 <span className="text-text-primary">{SERVER_INFRA_FEE_ITEM.name}</span>
               </p>
-              <p className="text-body3 text-text-secondary lg:max-w-[473px]">{SERVER_INFRA_FEE_ITEM.description} 도메인은 커뮤 이름에 맞게 제가 사서 적용해 드려요. (장기 소규모 서버는 제외)</p>
+              <p className="text-body3 text-text-secondary lg:max-w-[473px]">{SERVER_INFRA_FEE_ITEM.description}<br />도메인은 커뮤명에 어울리는 것을 커미션주가 구매해 적용합니다.<br />(장기 소규모 서버는 부가비용 없음)</p>
             </div>
             <span className="shrink-0 text-title3 text-brand">{won(SERVER_INFRA_FEE_ITEM.price)}</span>
           </div>
@@ -166,7 +166,7 @@ function ThemeSection({ est, highlighted }: { est: ReturnType<typeof useServerEs
   return (
     <TitledSection title="테마 선택">
       <InfoBox title="택1 옵션">
-        <p>기본 트위터 테마를 쓰실 거면 고르지 않으셔도 돼요.</p>
+        <p>기본 트위터 테마만 사용하고 싶다면 선택하지 않으셔도 됩니다.</p>
       </InfoBox>
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-3" role="radiogroup" aria-label="테마 선택">
         {THEME_OPTIONS.map((o) => (
@@ -218,8 +218,8 @@ function RushSection({ est, highlighted }: { est: ReturnType<typeof useServerEst
   return (
     <TitledSection title="빠른마감 옵션">
       <InfoBox title="택1 옵션">
-        <p>고르신 테마에 맞는 옵션만 선택할 수 있어요. 모든 빠른마감은 결제 요청 시각부터 계산해요.</p>
-        <p>개장까지 48시간 이상 남은 시점에 문의하시면 추가금이 없어요. (옵션에 따라 다를 수 있음)</p>
+        <p>고르신 테마에 맞는 옵션만 선택할 수 있습니다. 모든 빠른마감은 결제 요청 시각부터 계산합니다.</p>
+        <p>희망 마감까지 72시간 이상 남은 시점에 문의하시면 추가금이 없습니다. (옵션에 따라 다를 수 있음)</p>
       </InfoBox>
       {est.rushNotice && <p role="status" className="rounded-input bg-warning-50 px-5 py-4 text-body3 text-warning-700">{est.rushNotice}</p>}
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-2" role="radiogroup" aria-label="빠른마감 옵션">

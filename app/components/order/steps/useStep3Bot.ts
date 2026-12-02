@@ -85,6 +85,7 @@ export function useStep3Bot() {
   const transferFromCart = isFromCart('재화, 아이템 양도 기능');
   const attendanceFromCart = isFromCart('출석 시스템');
   const randomBoxFromCart = isFromCart('랜덤박스 기능');
+  const itemSaleFromCart = isFromCart('소지품 판매 기능');
   const omakaseFromCart = isFromCart('오마카세');
   const investigationFromCart = isFromCart('자동조사');
 
@@ -210,6 +211,7 @@ export function useStep3Bot() {
         attendanceCommand: '[출석]',
         randomBox: false,
         randomBoxCommand: '',
+        itemSale: false,
         currencyUnit: '',
         statList: '',
         accountList: [],
@@ -239,6 +241,7 @@ export function useStep3Bot() {
         transferOption: null,
         attendanceSystem: false,
         randomBox: false,
+        itemSale: false,
         tootCurrencyLink: false,
         tootPerCurrency: '',
       });
@@ -259,6 +262,7 @@ export function useStep3Bot() {
       updateStep3({
         attendanceSystem: false,
         randomBox: false,
+        itemSale: false,
         transferFeature: false,
         transferOption: null,
         tootCurrencyLink: false,
@@ -382,7 +386,7 @@ export function useStep3Bot() {
       basicBot: basicBotFromCart, basicShopBot: basicShopBotFromCart, basicShopStatBot: basicShopStatBotFromCart,
       cocBot: cocBotFromCart, trpg2d6Bot: trpg2d6BotFromCart, customCommandUpgrade: customCommandUpgradeFromCart, keywordReplyImage: keywordReplyImageFromCart,
       reservation: reservationFromCart, autoProfile: autoProfileFromCart, tootCurrency: tootCurrencyFromCart,
-      transfer: transferFromCart, attendance: attendanceFromCart, randomBox: randomBoxFromCart, omakase: omakaseFromCart, investigation: investigationFromCart,
+      transfer: transferFromCart, attendance: attendanceFromCart, randomBox: randomBoxFromCart, itemSale: itemSaleFromCart, omakase: omakaseFromCart, investigation: investigationFromCart,
     },
     setupDeadlineBlackoutError, botAccountIdError, investigationBotAccountIdError,
     showTransferFeature, showAttendanceSystem, showCurrencyUnit, showStatList,

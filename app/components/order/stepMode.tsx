@@ -100,6 +100,7 @@ export function botSummaryRows(step3: Step3Data, closingDate: string) {
     step3.transferFeature && '재화, 아이템 양도 기능',
     step3.attendanceSystem && (step3.mainBot === 'basicShop' || step3.mainBot === 'basicShopStat') && '출석 시스템',
     step3.randomBox && (step3.mainBot === 'basicShop' || step3.mainBot === 'basicShopStat') && `랜덤박스 기능 (${step3.randomBoxCommand})`,
+    step3.itemSale && (step3.mainBot === 'basicShop' || step3.mainBot === 'basicShopStat') && '소지품 판매 기능',
     step3.omakaseBot && '오마카세',
   ].filter(Boolean).join(', ');
   return [

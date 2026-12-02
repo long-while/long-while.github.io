@@ -207,7 +207,7 @@ function ReplyTagPart() {
           <span className="rounded-pill bg-background-brand px-3 py-1 text-body3 font-semibold text-brand">추가 옵션 +{upgradePrice}</span>
         </h3>
         <p className="text-body2 text-text-secondary">
-          답변 안에 중괄호 {'{ }'}로 적어 두면 보낼 때 실제 값으로 바뀌어요. 조사를 맞추고 싶다면 <span className={tagText}>{'{은는} {이가} {을를}'}</span> 지정을 사용하세요.
+          답변 안에 중괄호 {'{ }'}로 적어 두면 보낼 때 실제 값으로 바뀌어 전송됩니다. 조사를 맞추고 싶다면 <span className={tagText}>{'{은는} {이가} {을를}'}</span> 지정을 사용하세요.
         </p>
       </div>
       <ReplyTagList />
@@ -221,8 +221,8 @@ export function KeywordReplyGuide() {
     <div className="flex flex-col gap-10">
       <div className="flex flex-col gap-6">
         <p className="text-body2 text-text-secondary lg:text-body1">
-          운영진이 시트에 <strong className="font-bold text-text-primary">키워드</strong>와 <strong className="font-bold text-text-primary">답변</strong>을 적어 두면, 누가 그 키워드를 보낼 때 봇이 답변을 보내요.
-          같은 키워드에 답변을 여러 개 적으면 그중 하나가 랜덤으로 나가요.
+          운영진이 시트에 <strong className="font-bold text-text-primary">키워드</strong>와 <strong className="font-bold text-text-primary">답변</strong>을 적어 두면, 누가 그 키워드를 보낼 때 봇이 답변을 보냅니다.
+          같은 키워드에 답변을 여러 개 적으면 그중 하나가 랜덤으로 전송됩니다.
         </p>
         <div className="grid grid-cols-1 items-stretch gap-3 lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] lg:items-center lg:gap-6">
           <StepCard title="① 운영진이 원하는 키워드와 답변을 구글 시트에 지정"><KeywordSheet /></StepCard>

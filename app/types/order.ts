@@ -76,6 +76,7 @@ export interface Step3Data {
   attendanceCommand: string; // 출석 명령어 (항상 [..] 형식)
   randomBox: boolean;
   randomBoxCommand: string; // 랜덤박스 명령어 ([..] 형식, 신청자가 정함 — 기본값 없음)
+  itemSale: boolean; // 소지품 판매 기능 (상점 타입 전용)
   currencyUnit: string;
   statList: string;
   accountList: string[]; // 예약 툿/자동 스진용 추가 계정 (총괄 계정 제외)

@@ -80,6 +80,7 @@ const initialStep3Data: Step3Data = {
   attendanceCommand: '[출석]',
   randomBox: false,
   randomBoxCommand: '',
+  itemSale: false,
   currencyUnit: '',
   statList: '',
   accountList: [],

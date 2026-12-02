@@ -41,9 +41,9 @@ const won = (n: number) => `₩${n.toLocaleString()}`;
 export const OPERATION_NOTES = [
   // '주수만큼 골라 주세요'는 주수 고르는 칸 바로 위로 옮김 (OPERATION_WEEKS_HINT)
   `가동비는 1주 5천원이에요. (테스트 기간 제외) ${PB.operationFeeCap / PB.operationPerWeek}주 이상은 몇 주든 ${PB.operationFeeCap / 10000}만원입니다.`,
-  `12개월 이상 장기 서버는 주당 비용 대신 초기 세팅비 ${PB.longTermSetupFee / 10000}만원만 받아요. 이때는 아래에서 ${PB.longTermSetupFee / PB.operationPerWeek}주(${PB.longTermSetupFee / 10000}만원)를 골라 주세요.`,
+  `12개월 이상 장기 서버는 주당 비용 대신 초기 세팅비 ${PB.longTermSetupFee / 10000}만원을 지불합니다. 이때는 아래에서 ${PB.longTermSetupFee / PB.operationPerWeek}주(${PB.longTermSetupFee / 10000}만원)를 골라 주세요.`,
 ];
-export const OPERATION_WEEKS_HINT = '자동봇을 사용할 주수만큼 골라 주세요.';
+export const OPERATION_WEEKS_HINT = '자동봇을 사용할 주수만큼 설정합니다.';
 
 /** 봇 타입 비교 표: 기본 / 기본&상점 / 기본&상점&스탯. 기능은 말로 쓰고 키워드·짧은 설명은 옆에 작게 */
 export const COMPARE_COLUMNS = ['기본', '기본&상점', '기본&상점&스탯'];
@@ -206,9 +206,9 @@ export const BOT_TYPES: BotType[] = [
     name: OMAKASE_TYPE,
     price: 0,
     features: [
-      '신청 전에 먼저 문의해 주세요. 가능 여부를 본 뒤 신청서를 받아요.',
-      '보내실 것: 시스템 설명 문서(외부 링크), 마감일, 가동 기간',
-      '난이도에 따라 일정 여유와 추가금이 필요할 수 있어요.',
+      '추가하는 명령어가 3개 이상이라면 신청 전에 먼저 문의하시기 바랍니다. 진행이 가능한지를 확인한 후 신청서를 접수해 주세요.',
+      '문의 시 전송해야 하는 내용: 시스템 설명(외부 문서), 희망 마감일, 가동 기간',
+      '복잡한 오마카세 기능은 충분한 개발 기간과 추가금을 요청드릴 수 있습니다.',
     ],
     note: '진행하지 않는 시스템: 일반 레이드, 마스레이드, 포지션제 전투',
   },
@@ -241,6 +241,7 @@ export const ADDITIONAL_OPTIONS: AdditionalOption[] = [
   { name: '출석 시스템', price: PB.addons.attendanceSystem, requires: [...SHOP_BOT_TYPES], requiresLabel: SHOP_REQUIRES_LABEL },
   // 명령어는 신청서에서 정한다 (봇 코드 box_command 의 '박스' 자리)
   { name: '랜덤박스 기능', price: PB.addons.randomBox, requires: [...SHOP_BOT_TYPES], requiresLabel: SHOP_REQUIRES_LABEL },
+  { name: '소지품 판매 기능', price: PB.addons.itemSale, requires: [...SHOP_BOT_TYPES], requiresLabel: SHOP_REQUIRES_LABEL },
   { name: '예약 툿', label: '예약 툿 (시트로 관리)', price: PB.addons.reservationToot, requires: [...MAIN_BOT_TYPES], requiresLabel: MAIN_REQUIRES_LABEL },
   { name: '스토리 자동 진행', label: '스토리 자동 진행 (시트로 관리)', price: PB.addons.autoProfileImage, requires: [...MAIN_BOT_TYPES], requiresLabel: MAIN_REQUIRES_LABEL },
   { name: '일일 조사 횟수 제한', price: PB.addons.investigationDailyLimit, description: '[조사] 명령어 사용 시 1회 카운트', requires: INVESTIGATION_TYPE },

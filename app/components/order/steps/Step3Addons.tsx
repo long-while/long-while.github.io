@@ -77,6 +77,8 @@ function ShopAddons({ s }: S) {
         badge={fromCart.attendance && step3.attendanceSystem && <FromCartBadge />} price={won(A.attendanceSystem)} />
       <AddonCard disabled={!shop} checked={step3.randomBox} onChange={(v) => updateStep3({ randomBox: v })} title="랜덤박스 기능"
         badge={fromCart.randomBox && step3.randomBox && <FromCartBadge />} price={won(A.randomBox)} />
+      <AddonCard disabled={!shop} checked={step3.itemSale} onChange={(v) => updateStep3({ itemSale: v })} title="소지품 판매 기능"
+        badge={fromCart.itemSale && step3.itemSale && <FromCartBadge />} price={won(A.itemSale)} />
       <AddonCard disabled={!shop} checked={step3.transferFeature} onChange={(v) => updateStep3({ transferFeature: v })} title="재화, 아이템 양도 기능"
         badge={fromCart.transfer && step3.transferFeature && <FromCartBadge />} price={won(A.transferFeature)} />
     </AddonGroup>

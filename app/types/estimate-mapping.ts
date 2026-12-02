@@ -38,6 +38,7 @@ export type EstimateMappingKey =
   | 'dmNotification' // → 특정 상황 DM 전송
   | 'attendanceSystem' // → 출석 시스템
   | 'randomBox' // → 랜덤박스 기능
+  | 'itemSale' // → 소지품 판매 기능
   | 'botFastDeadline48h' // → 빠른 마감 (48시간 내)
   | 'botFastDeadline1w'; // → 빠른 마감 (1주일 내)
 
@@ -92,6 +93,7 @@ export const ESTIMATE_NAME_TO_MAPPING_KEY: Record<string, EstimateMappingKey> = 
   '특정 상황 DM 전송': 'dmNotification',
   '출석 시스템': 'attendanceSystem',
   '랜덤박스 기능': 'randomBox',
+  '소지품 판매 기능': 'itemSale',
   '빠른 마감 (48시간 내)': 'botFastDeadline48h',
   '빠른 마감 (1주일 내)': 'botFastDeadline1w',
 
@@ -213,6 +215,10 @@ export const MAPPING_KEY_TO_ORDER_FIELD: Record<EstimateMappingKey, OrderFieldMa
   randomBox: [
     { step: 3, field: 'applyBot', value: 'yes' },
     { step: 3, field: 'randomBox', value: true },
+  ],
+  itemSale: [
+    { step: 3, field: 'applyBot', value: 'yes' },
+    { step: 3, field: 'itemSale', value: true },
   ],
   botFastDeadline48h: [],
   botFastDeadline1w: [],
