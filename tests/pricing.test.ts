@@ -14,7 +14,7 @@ import {
   calculateServerPrice,
   calculateTotalEstimate,
   generateCopyText,
-  getDeadlineBlackoutError,
+  getDeadlineBlackoutError, getUpcomingBlackoutLabel,
   hasServerInfraFee,
   asAccount,
   botPeriodWithYears,
@@ -276,6 +276,8 @@ check('10/15는 마감 가능 (예전 기간 해제)', getDeadlineBlackoutError(
 check('8/22는 마감 가능 (예전 기간 해제)', getDeadlineBlackoutError('8/22', 'desiredDeadline', BLACKOUT_REF), null);
 check('다음 해 같은 날짜는 막지 않음', getDeadlineBlackoutError('10/25', 'desiredDeadline', new Date(2027, 8, 1)), null);
 check('안내 문구에 연도', getDeadlineBlackoutError('10/25', 'desiredDeadline', BLACKOUT_REF)?.message, '2026년 10/22~11/1은 마감이 불가능한 기간입니다.');
+check('기간 전·중에는 안내 라벨 표시', [getUpcomingBlackoutLabel(BLACKOUT_REF), getUpcomingBlackoutLabel(new Date(2026, 10, 1))], ['2026년 10/22~11/1', '2026년 10/22~11/1']);
+check('기간이 지나면 안내 라벨 비움', getUpcomingBlackoutLabel(new Date(2026, 10, 2)), '');
 
 // ===== 구글 계정 검증 (Step 1 → Step 4 이동) =====
 

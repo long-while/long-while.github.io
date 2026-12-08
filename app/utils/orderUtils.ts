@@ -218,16 +218,22 @@ function formatBlackoutRange({ year, startMonth, startDay, endMonth, endDay }: D
   return `${year}년 ${startMonth}/${startDay}~${endMonth}/${endDay}`;
 }
 
-function isWithinBlackout(date: Date, { year, startMonth, startDay, endMonth, endDay }: DeadlineBlackoutRange): boolean {
-  const start = new Date(year, startMonth - 1, startDay);
+function blackoutEnd({ year, startMonth, endMonth, endDay }: DeadlineBlackoutRange): Date {
   // 종료 월이 시작 월보다 앞이면 해를 넘긴 기간 (예: 12/28~1/3)
   const endYear = endMonth < startMonth ? year + 1 : year;
-  const end = new Date(endYear, endMonth - 1, endDay);
-  return date >= start && date <= end;
+  return new Date(endYear, endMonth - 1, endDay);
 }
 
-/** 안내 문구용 전체 접수 불가 기간 라벨 (예: '2026년 10/22~11/1') */
-export const DEADLINE_BLACKOUT_LABEL = DEADLINE_BLACKOUT_RANGES.map(formatBlackoutRange).join(', ');
+function isWithinBlackout(date: Date, range: DeadlineBlackoutRange): boolean {
+  const start = new Date(range.year, range.startMonth - 1, range.startDay);
+  return date >= start && date <= blackoutEnd(range);
+}
+
+/** 안내 문구용 접수 불가 기간 라벨 (예: '2026년 10/22~11/1'). 이미 끝난 기간은 빼고, 남은 기간이 없으면 빈 문자열 */
+export function getUpcomingBlackoutLabel(reference: Date = new Date()): string {
+  const today = new Date(reference.getFullYear(), reference.getMonth(), reference.getDate());
+  return DEADLINE_BLACKOUT_RANGES.filter((range) => blackoutEnd(range) >= today).map(formatBlackoutRange).join(', ');
+}
 
 export function getDeadlineBlackoutError(deadline: string, field: string, reference: Date = new Date()): ValidationError | null {
   // 다른 마감일 계산과 같은 규칙으로 연도를 정한다 (반년 넘게 지난 날짜는 다음 해)
@@ -780,10 +786,10 @@ export function validateStep3(data: Step3Data): ValidationError[] {
       errors.push({ field: 'statList', message: '스탯 목록을 적어 주세요. (예: 체력, 정신력, 행운)' });
     }
     if (data.omakaseBot && data.omakaseDetails.trim() === '') {
-      errors.push({ field: 'omakaseDetails', message: '오마카세 시스템을 정리한 문서 링크를 적어 주세요.' });
+      errors.push({ field: 'omakaseDetails', message: '오마카세 신청서 시트 링크를 적어 주세요.' });
     } else if (data.omakaseBot && !/^https?:\/\/\S+\.\S+/.test(data.omakaseDetails.trim())) {
       // 23번 리뷰: '아무거나'도 통과했다
-      errors.push({ field: 'omakaseDetails', message: '문서 링크를 https:// 로 시작하는 주소로 적어 주세요.' });
+      errors.push({ field: 'omakaseDetails', message: '시트 링크를 https:// 로 시작하는 주소로 적어 주세요.' });
     }
     if ((data.reservationToot || data.autoProfileImage) && data.accountList.some((a) => a.trim() !== '' && !/^@?[A-Za-z0-9_]+$/.test(normalizeAccountId(a)))) {
       errors.push({ field: 'accountList', message: '계정 목록에는 영문·숫자·밑줄로 된 아이디를 한 칸에 하나씩 적어 주세요. (주소·쉼표 불가)' });

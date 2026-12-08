@@ -11,7 +11,7 @@ import { ServerCalculator } from '@/app/components/server/ServerCostPreview';
 import { useOrder } from '@/app/contexts/OrderContext';
 import { FieldError, FieldGroupError, useFieldAria } from '@/app/contexts/FieldErrorContext';
 import { useEstimate } from '@/app/contexts/EstimateContext';
-import { calculateTotalEstimate, computeRequiredFastDeadline, rushFitsCustomOption, getDeadlineBlackoutError, validateAccountId, DEADLINE_BLACKOUT_LABEL } from '@/app/utils/orderUtils';
+import { calculateTotalEstimate, computeRequiredFastDeadline, rushFitsCustomOption, getDeadlineBlackoutError, validateAccountId, getUpcomingBlackoutLabel } from '@/app/utils/orderUtils';
 import { PRICING_CONFIG } from '@/app/constants/form';
 import type { FastDeadlineOption, Step2Data } from '@/app/types/order';
 import { DeadlineYearHint, FieldErrorText, FromCartBadge, Pill, useFromCart } from '../fields';
@@ -235,6 +235,7 @@ function DeadlineField() {
   const step2 = formData.step2;
   // 마감일 접수 불가 기간(마감 중단/휴가) 안내
   const blackout = useMemo(() => getDeadlineBlackoutError(step2.desiredDeadline, 'desiredDeadline'), [step2.desiredDeadline]);
+  const blackoutLabel = getUpcomingBlackoutLabel();
   return (
     <div className="flex flex-col gap-3">
       <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
@@ -252,8 +253,12 @@ function DeadlineField() {
         ) : (
           <p className="mt-2 text-body3 text-text-secondary">
             ※ 월/일 형식으로 입력해 주세요.
-            <br />
-            <strong className="font-medium text-text-primary">{DEADLINE_BLACKOUT_LABEL}은 마감이 불가능한 기간입니다.</strong>
+            {blackoutLabel && (
+              <>
+                <br />
+                <strong className="font-medium text-text-primary">{blackoutLabel}은 마감이 불가능한 기간입니다.</strong>
+              </>
+            )}
           </p>
         )}
       </div>

@@ -6,11 +6,12 @@
  * 선택 규칙·초기화·검사는 useStep3Bot 그대로.
  */
 import { useState, type ReactNode } from 'react';
-import { FieldLabel, FormSection, Icon, OptionCard, Radio } from '@/app/components/ds';
+import clsx from 'clsx';
+import { buttonClassName, FieldLabel, FormSection, Icon, OptionCard, Radio } from '@/app/components/ds';
 import { FieldError, FieldGroupError, useFieldAria } from '@/app/contexts/FieldErrorContext';
 import { INPUT_LIMITS } from '@/app/types/order';
 import { PRICING_CONFIG, ACCOUNT_LIST_CONFIG } from '@/app/constants/form';
-import { OMAKASE_FORM_URL } from '@/app/components/bot/botContent';
+import { OMAKASE_SHEET_URL } from '@/app/components/bot/botContent';
 import { FromCartBadge } from '../fields';
 import { CardTitle } from './Step3Sections';
 import { SLOTS_PER_TIER, type Step3State } from './useStep3Bot';
@@ -334,15 +335,18 @@ function OmakaseSetting({ s }: S) {
   const { step3, updateStep3 } = s;
   const fieldAria = useFieldAria();
   return (
-    <SettingBox wide title="오마카세 봇">
+    <SettingBox wide title="오마카세 타입">
       <div className="flex flex-col gap-2">
-        <FieldLabel htmlFor="omakaseDetails">구현할 시스템을 정리한 문서 링크</FieldLabel>
-        <p className="text-body3 text-text-secondary">
-          커뮤 시스템 문서와는 따로 만든 문서여야 해요. 한 번에 이해하기 어려우면 신청이 거절될 수 있어요.{' '}
-          <a href={OMAKASE_FORM_URL} target="_blank" rel="noopener noreferrer" className="text-brand underline-offset-2 hover:underline">예시 신청서 보기 →</a>
-        </p>
+        <div className="flex flex-col gap-1 text-body3 text-text-secondary">
+          <p>자동봇화하고 싶은 기능을 시트에 작성하여 제출합니다.</p>
+          <p>안내와 예시를 꼼꼼히 읽어 주시고, 링크를 붙여넣기 전 <strong className="font-semibold text-error-500">편집자 권한을 열어 두었는지 재확인</strong>합니다.</p>
+        </div>
+        <a href={OMAKASE_SHEET_URL} target="_blank" rel="noopener noreferrer" className={clsx(buttonClassName({ variant: 'primary', size: 'sm' }), 'self-start')}>
+          오마카세 신청서 시트 →
+        </a>
+        <label htmlFor="omakaseDetails" className="sr-only">오마카세 신청서 시트 링크</label>
         <textarea id="omakaseDetails" {...fieldAria('omakaseDetails')} value={step3.omakaseDetails} onChange={(e) => updateStep3({ omakaseDetails: e.target.value })}
-          placeholder="https://로 시작하는 문서 링크" rows={2} className="form-input resize-none" />
+          placeholder="작성한 시트 링크 (https://로 시작)" rows={2} className="form-input resize-none" />
         <FieldError field="omakaseDetails" />
       </div>
     </SettingBox>

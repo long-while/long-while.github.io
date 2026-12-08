@@ -3,12 +3,12 @@
  *  2열, 간격 24. 카드: 모서리 10(→ card 12), 패딩 28, 간격 16, 선 #E5E5EC(Q15 → border-100).
  *  선택: #F1F6FD 바탕 + #3376E7 선, 이름 #3376E7, 안쪽 상자 흰색. 기본: 흰 바탕, 안쪽 상자 #F6F7F8.
  *  머리: 체크 원 28 + 이름 title3 ↔ 가격 title3 #3376E7. 안쪽 상자: 모서리 12, 패딩 24, 목록 body3 #767676 ('구성요소' 소제목은 4단계 사용자 요청으로 뺌).
- *  자동조사 예시·오마카세 상세는 기존처럼 카드 안 펼치기로 둔다 (시안에 없음).
+ *  자동조사 예시는 카드 안 펼치기로 둔다 (시안에 없음). 오마카세는 경고 문구 + 신청용 시트 버튼만 둔다.
  */
 import { useId, useState, type ReactNode } from 'react';
 import clsx from 'clsx';
 import { Icon, buttonClassName } from '@/app/components/ds';
-import { INVESTIGATION_EXAMPLE, INVESTIGATION_TYPE, OMAKASE_FORM_URL, OMAKASE_TYPE, type BotType } from './botContent';
+import { INVESTIGATION_EXAMPLE, INVESTIGATION_TYPE, OMAKASE_SHEET_URL, OMAKASE_TYPE, type BotType } from './botContent';
 import type { BotEstimate } from './useBotEstimate';
 
 const won = (n: number) => `₩${n.toLocaleString()}`;
@@ -58,41 +58,17 @@ function InvestigationExample() {
   );
 }
 
-function OmakaseDetail({ note }: { note?: string }) {
+function OmakaseDetail() {
   return (
-    <Disclosure label="오마카세 기능 상세 설명">
-      <p className="text-body2 text-text-secondary">
-        원하시는 봇 기능 설명 문서를 작성해서 문의해 주셔야 구현 여부 및 견적을 확인할 수 있습니다. (커뮤 시스템 문서를 전달하시면 안 됩니다.)
-      </p>
-      <div className="flex flex-col gap-2 border-t border-border-100 pt-4">
-        <h4 className="text-title5 text-text-primary">문서에 포함되어야 할 내용</h4>
-        <ul className="flex flex-col gap-1 text-body3 text-text-secondary">
-          {['러너가 입력할 명령어 (예: [사용/사과])', '명령어 입력 후 봇이 처리할 내용', '러너에게 보여줄 결과 메시지'].map((t) => (
-            <li key={t} className="flex gap-2"><span aria-hidden="true">•</span>{t}</li>
-          ))}
-        </ul>
-      </div>
-      <div className="flex flex-col gap-2 border-t border-border-100 pt-4">
-        <h4 className="text-title5 text-text-primary">작성 예시</h4>
-        <div className="flex flex-col gap-1.5 rounded-input bg-background-inverse-raised p-4 font-mono text-body3 text-text-disabled">
-          <p className="text-brand-300">"[사용/아이템명] 명령어를 추가하고 싶어요!"</p>
-          <p>→ 러너가 [사용/사과]를 입력하면</p>
-          <p>→ 봇이 러너의 소지품에서 사과를 삭제하고, 체력을 +10 해준 뒤</p>
-          <p>→ "사과를 사용했습니다! 체력이 +10 되었습니다." 라고 답변해 주세요.</p>
-        </div>
-      </div>
-      <a href={OMAKASE_FORM_URL} target="_blank" rel="noopener noreferrer" className={clsx(buttonClassName({ variant: 'primary', size: 'sm' }), 'self-start')}>
-        예시 오마카세 신청서 보기 →
-      </a>
-      <div className="flex flex-col gap-1 border-t border-border-100 pt-4 text-body3 text-text-secondary">
-        <p>구현할 시스템만 짧고 명확하게 써 주세요.</p>
-      </div>
+    <>
       <p className="flex items-start gap-2 rounded-input border border-error-500 p-4 text-body3 font-medium text-error-500" role="note">
         <Icon name="warning" size={16} className="mt-0.5 shrink-0" />
-        한 번에 이해하기 어려우면 신청이 거절될 수 있어요.
+        신청 전 견적을 문의하실 때에도 시트를 채워서 보내주세요!
       </p>
-      {note && <p className="border-t border-border-100 pt-4 text-body3 text-text-secondary">{note}</p>}
-    </Disclosure>
+      <a href={OMAKASE_SHEET_URL} target="_blank" rel="noopener noreferrer" className={clsx(buttonClassName({ variant: 'primary', size: 'sm' }), 'self-start')}>
+        오마카세 신청용 시트 →
+      </a>
+    </>
   );
 }
 
@@ -145,8 +121,8 @@ function TypeCard({ type, est, highlighted }: { type: BotType; est: BotEstimate;
         </ul>
         {type.adminFeatures && <AdminFeatures features={type.adminFeatures} />}
         {type.name === INVESTIGATION_TYPE && <InvestigationExample />}
-        {type.name === OMAKASE_TYPE && <OmakaseDetail note={type.note} />}
-        {type.note && type.name !== OMAKASE_TYPE && <p className="text-body3 text-text-secondary">{type.note}</p>}
+        {type.name === OMAKASE_TYPE && <OmakaseDetail />}
+        {type.note && <p className="text-body3 text-text-secondary">{type.note}</p>}
       </div>
     </article>
   );

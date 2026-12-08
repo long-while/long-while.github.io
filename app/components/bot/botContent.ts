@@ -206,11 +206,10 @@ export const BOT_TYPES: BotType[] = [
     name: OMAKASE_TYPE,
     price: 0,
     features: [
-      '추가하는 명령어가 3개 이상이라면 신청 전에 먼저 문의하시기 바랍니다. 진행이 가능한지를 확인한 후 신청서를 접수해 주세요.',
-      '문의 시 전송해야 하는 내용: 시스템 설명(외부 문서), 희망 마감일, 가동 기간',
+      '오마카세 타입은 신청용 시트를 작성해 주셔야 합니다.',
+      '예시를 참고하셔서 구현할 시스템만 짧고 명확하게 써 주세요.',
       '복잡한 오마카세 기능은 충분한 개발 기간과 추가금을 요청드릴 수 있습니다.',
     ],
-    note: '진행하지 않는 시스템: 일반 레이드, 마스레이드, 포지션제 전투',
   },
 ];
 
@@ -258,4 +257,4 @@ export const INVESTIGATION_EXAMPLE = [
   { role: '자동봇', label: '조사 시 문구 출력', message: "@character\n[접힌 쪽지]\n\n쪽지 안에는 '해가 지면 1학년 3반 교실로 찾아와. - 너의 친구'라는 글이 적혀 있다. 오래된 것 같다." },
 ];
 
-export const OMAKASE_FORM_URL = 'https://stellar-ground-601.notion.site/310d06ebad99807a99d1fbf4e8fc9ace';
+export const OMAKASE_SHEET_URL = 'https://docs.google.com/spreadsheets/d/1i09kn_H35hyAkWRnrYN2Ca-uhcXrWKA0iZV4JI1Ts5A/edit?usp=sharing';

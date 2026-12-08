@@ -7,7 +7,7 @@
 import { useState, type ReactNode } from 'react';
 import { FieldLabel, FormSection, Icon, OptionCard, Radio } from '@/app/components/ds';
 import { FieldError, FieldGroupError, useFieldAria } from '@/app/contexts/FieldErrorContext';
-import { DEADLINE_BLACKOUT_LABEL, botPeriodWithYears } from '@/app/utils/orderUtils';
+import { getUpcomingBlackoutLabel, botPeriodWithYears } from '@/app/utils/orderUtils';
 import { PRICING_CONFIG, botOperationFee } from '@/app/constants/form';
 import { DeadlineYearHint, FieldErrorText, FromCartBadge, Pill, SubPanel } from '../fields';
 import { formatManwon, ymdToMonthDay, type Step3State } from './useStep3Bot';
@@ -217,6 +217,7 @@ function AccountIdField({ id, label, value, placeholder, error, onChange }: {
 export function ExtraInfoSection({ s }: S) {
   const { step3, updateStep3, showMainBotAccount, showInvestigationBotAccount, primaryAccountLabel, botAccountIdError, investigationBotAccountIdError, setupDeadlineBlackoutError } = s;
   const fieldAria = useFieldAria();
+  const blackoutLabel = getUpcomingBlackoutLabel();
   return (
     <FormSection title={<>기타 정보 <span className="text-brand" aria-hidden="true">*</span></>}>
       {showInvestigationBotAccount && (
@@ -259,8 +260,12 @@ export function ExtraInfoSection({ s }: S) {
             ) : (
               <p className="mt-2 text-body3 text-text-secondary">
                 ※ 월/일 형식으로 적어 주세요. 서버 설치 마감일보다 앞설 수 없어요. 오마카세처럼 테스트가 필요하면 테스트 기간까지 넣어서 정해 주세요.
-                <br />
-                <strong className="font-medium text-text-primary">{DEADLINE_BLACKOUT_LABEL}은 마감이 불가능한 기간입니다.</strong>
+                {blackoutLabel && (
+                  <>
+                    <br />
+                    <strong className="font-medium text-text-primary">{blackoutLabel}은 마감이 불가능한 기간입니다.</strong>
+                  </>
+                )}
               </p>
             )}
           </div>
